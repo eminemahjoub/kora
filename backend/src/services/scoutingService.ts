@@ -1,14 +1,24 @@
-import { IPlayer } from '../models/Player';
-import { ITeam } from '../models/Team';
-
 /**
  * Match players to teams: Age ±2, position match, rating >7.5, location <50km (simplified: no geo for now).
+ * Uses plain shapes so Mongoose .lean() results can be passed without casting.
  */
-type TeamWithPlayers = ITeam & { playerIds?: Array<{ age?: number; position?: string; averageRating?: number }> };
+export interface PlayerLike {
+  _id: { toString(): string };
+  displayName: string;
+  position?: string;
+  age: number;
+  averageRating: number;
+}
+
+export interface TeamLike {
+  _id: { toString(): string };
+  name: string;
+  playerIds?: Array<{ age?: number; position?: string; averageRating?: number }>;
+}
 
 export function matchPlayers(
-  player: IPlayer,
-  teams: TeamWithPlayers[],
+  player: PlayerLike,
+  teams: TeamLike[],
   options?: { minRating?: number; maxAgeDiff?: number }
 ): Array<{ teamId: string; teamName: string; score: number; reason: string }> {
   const minRating = options?.minRating ?? 7.5;
@@ -32,7 +42,7 @@ export function matchPlayers(
   return results.slice(0, 10);
 }
 
-function scoreMatch(player: IPlayer, team: TeamWithPlayers, opts: { minRating: number; maxAgeDiff: number }): number {
+function scoreMatch(player: PlayerLike, team: TeamLike, opts: { minRating: number; maxAgeDiff: number }): number {
   let score = 0;
   if (player.averageRating >= opts.minRating) score += 0.4;
   else score += (player.averageRating / 10) * 0.3;
@@ -51,7 +61,7 @@ function scoreMatch(player: IPlayer, team: TeamWithPlayers, opts: { minRating: n
   return Math.min(1, score);
 }
 
-function buildReason(player: IPlayer, team: ITeam, score: number): string {
+function buildReason(player: PlayerLike, team: TeamLike, score: number): string {
   const parts: string[] = [];
   if (player.averageRating >= 7.5) parts.push('high rating');
   if (player.position) parts.push(`position ${player.position}`);
@@ -59,7 +69,7 @@ function buildReason(player: IPlayer, team: ITeam, score: number): string {
   return parts.join(', ');
 }
 
-export function getTalentStats(players: IPlayer[]): {
+export function getTalentStats(players: PlayerLike[]): {
   total: number;
   avgRating: number;
   byPosition: Record<string, number>;

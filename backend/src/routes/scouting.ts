@@ -2,7 +2,7 @@ import { Router, Response } from 'express';
 import { Player } from '../models/Player';
 import { Team } from '../models/Team';
 import { authMiddleware, AuthRequest } from '../middleware/auth';
-import { matchPlayers, getTalentStats } from '../services/scoutingService';
+import { matchPlayers, getTalentStats, type PlayerLike, type TeamLike } from '../services/scoutingService';
 
 const router = Router();
 
@@ -19,7 +19,7 @@ router.get('/talent', authMiddleware, async (req: AuthRequest, res: Response): P
       .limit(Math.min(Number(limit) || 50, 100))
       .select('displayName position age averageRating ratings')
       .lean();
-    const stats = getTalentStats(players as unknown as import('../models/Player').IPlayer[]);
+    const stats = getTalentStats(players as unknown as PlayerLike[]);
     res.json({
       players: players.map((p) => ({ id: p._id, ...p })),
       stats: {
@@ -47,8 +47,8 @@ router.get('/match/:playerId', authMiddleware, async (req: AuthRequest, res: Res
       .populate('playerIds', 'age position averageRating')
       .lean();
     const matches = matchPlayers(
-      player as unknown as import('../models/Player').IPlayer,
-      teams as unknown as Parameters<typeof matchPlayers>[1],
+      player as unknown as PlayerLike,
+      teams as unknown as TeamLike[],
       { minRating: 7.5, maxAgeDiff: 2 }
     );
     res.json({ playerId: req.params.playerId, matches });
@@ -62,7 +62,7 @@ router.get('/match/:playerId', authMiddleware, async (req: AuthRequest, res: Res
 router.get('/analytics', authMiddleware, async (req: AuthRequest, res: Response): Promise<void> => {
   try {
     const players = await Player.find().select('displayName position age averageRating').lean();
-    const stats = getTalentStats(players as unknown as import('../models/Player').IPlayer[]);
+    const stats = getTalentStats(players as unknown as PlayerLike[]);
     res.json({
       totalPlayers: stats.total,
       avgRating: Math.round(stats.avgRating * 10) / 10,
