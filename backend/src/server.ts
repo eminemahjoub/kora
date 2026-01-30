@@ -1,6 +1,12 @@
 import express, { Request, Response } from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
+import { connectDb } from './config/db';
+import authRoutes from './routes/auth';
+import usersRoutes from './routes/users';
+import playersRoutes from './routes/players';
+import teamsRoutes from './routes/teams';
+import fieldsRoutes from './routes/fields';
 
 dotenv.config();
 
@@ -21,6 +27,21 @@ app.get('/', (_req: Request, res: Response) => {
   });
 });
 
-app.listen(PORT, () => {
-  console.log(`STADORA API running at http://localhost:${PORT}`);
+app.use('/auth', authRoutes);
+app.use('/users', usersRoutes);
+app.use('/players', playersRoutes);
+app.use('/teams', teamsRoutes);
+app.use('/fields', fieldsRoutes);
+app.use('/scouting', scoutingRoutes);
+
+async function start(): Promise<void> {
+  await connectDb();
+  app.listen(PORT, () => {
+    console.log(`STADORA API running at http://localhost:${PORT}`);
+  });
+}
+
+start().catch((err) => {
+  console.error(err);
+  process.exit(1);
 });

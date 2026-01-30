@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:stadora_frontend/app_router.dart';
 import 'package:stadora_frontend/core/theme/app_theme.dart';
-import 'package:stadora_frontend/features/splash/splash_screen.dart';
 
 void main() {
-  runApp(const StadoraApp());
+  runApp(
+    const ProviderScope(
+      child: StadoraApp(),
+    ),
+  );
 }
 
 class StadoraApp extends StatelessWidget {
@@ -17,7 +22,7 @@ class StadoraApp extends StatelessWidget {
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: ThemeMode.system,
-      home: const SplashScreen(),
+      home: const AppRouter(),
     );
   }
 }

@@ -6,8 +6,8 @@ Flutter frontend (mobile/PWA) + Node.js/Express backend. Professional UI/UX insp
 
 - **Frontend**: Flutter 3.24+ (Android / iOS / Web PWA)
 - **Backend**: Node.js 20+ + Express + MongoDB + TypeScript
-- **State**: Riverpod 2.5+ (planned)
-- **Services**: Firebase (notifications), Stripe (payments) (planned)
+- **State**: Riverpod 2.5+
+- **Services**: Stripe (payments), Firebase (notifications planned)
 - **UI**: shadcn-inspired + custom football design (Poppins, Football blue #1E40AF, Gold #F59E0B)
 
 ## Project structure
@@ -39,13 +39,13 @@ flutter pub get
 flutter run            # or: flutter run -d chrome (web)
 ```
 
-## MVP phases
+## MVP phases (implemented)
 
-1. **Setup & Auth** – Express + MongoDB + JWT, Flutter login/register  
-2. **Player Profiles & Rating** – Player model, profile screen, post-match rating  
-3. **Teams & Matches** – Team model, team dashboard, player search  
-4. **Field Booking** – Field model, Stripe, calendar + booking  
-5. **AI Scouting** – Matching algorithm, talent lists, stats dashboard  
+1. **Auth** – `/auth/register`, `/auth/login`, `/users/profile`, Flutter login/register/profile  
+2. **Player profiles & rating** – Player model, profile + radar stats, post-match rating (Technique/Physique/Mentality/Tactics), AI overall  
+3. **Teams & matches** – Team model, team dashboard, player search, add match  
+4. **Field booking** – Field model, calendar (table_calendar), book slots, Stripe payment intent ready  
+5. **AI scouting** – Matching algorithm (age ±2, position, rating >7.5), talent list, analytics dashboard  
 
 ## License
 
