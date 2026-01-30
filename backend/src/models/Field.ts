@@ -1,6 +1,7 @@
 import mongoose, { Document, Schema } from 'mongoose';
 
 export interface ITimeSlot {
+  _id?: mongoose.Types.ObjectId;
   start: Date;
   end: Date;
   bookedBy?: mongoose.Types.ObjectId;

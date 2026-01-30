@@ -6,7 +6,7 @@ export interface IMatch {
   location?: string;
   result?: string;
   playerIds: mongoose.Types.ObjectId[];
-  createdAt: Date;
+  createdAt?: Date; // set by Mongoose timestamps
 }
 
 export interface ITeam extends Document {

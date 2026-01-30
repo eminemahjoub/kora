@@ -1,10 +1,19 @@
 import { Router, Response } from 'express';
-import Stripe from 'stripe';
 import { Field } from '../models/Field';
 import { authMiddleware, AuthRequest } from '../middleware/auth';
 
 const router = Router();
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY ?? 'sk_test_placeholder', { apiVersion: '2024-11-20.acacia' });
+
+// Lazy-load Stripe so the app runs even if stripe isn't installed
+function getStripe(): { paymentIntents: { create: (opts: unknown) => Promise<{ client_secret: string | null }> } } | null {
+  try {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const Stripe = require('stripe');
+    return new Stripe(process.env.STRIPE_SECRET_KEY ?? 'sk_test_placeholder', { apiVersion: '2024-11-20.acacia' });
+  } catch {
+    return null;
+  }
+}
 
 // GET /fields/bookings/me - current user bookings (must be before /:id)
 router.get('/bookings/me', authMiddleware, async (req: AuthRequest, res: Response): Promise<void> => {
@@ -66,12 +75,12 @@ router.get('/:id', authMiddleware, async (req: AuthRequest, res: Response): Prom
       location: field.location,
       pricePerHour: field.pricePerHour,
       currency: field.currency,
-      slots: slots.map((s: { _id: unknown; start: Date; end: Date; bookedBy?: unknown; paid: boolean }) => ({
-        id: s._id,
+      slots: slots.map((s) => ({
+        id: (s as { _id?: unknown })._id,
         start: s.start,
         end: s.end,
         booked: !!s.bookedBy,
-        paid: s.paid,
+        paid: s.paid ?? false,
       })),
     });
   } catch (err) {
@@ -121,16 +130,20 @@ router.post('/:id/slots', authMiddleware, async (req: AuthRequest, res: Response
     const amountCents = Math.round(field.pricePerHour * hours * 100);
 
     if (createPaymentIntent && amountCents > 0 && process.env.STRIPE_SECRET_KEY?.startsWith('sk_')) {
-      const paymentIntent = await stripe.paymentIntents.create({
-        amount: amountCents,
-        currency: field.currency ?? 'eur',
-        metadata: { fieldId: field._id.toString(), userId: req.userId!, start: start, end: end },
-      });
-      return res.json({
-        clientSecret: paymentIntent.client_secret,
-        amount: amountCents / 100,
-        currency: field.currency,
-      });
+      const stripe = getStripe();
+      if (stripe) {
+        const paymentIntent = await stripe.paymentIntents.create({
+          amount: amountCents,
+          currency: field.currency ?? 'eur',
+          metadata: { fieldId: field._id.toString(), userId: req.userId!, start: start, end: end },
+        });
+        res.json({
+          clientSecret: paymentIntent.client_secret,
+          amount: amountCents / 100,
+          currency: field.currency,
+        });
+        return;
+      }
     }
 
     field.slots.push({
@@ -142,7 +155,7 @@ router.post('/:id/slots', authMiddleware, async (req: AuthRequest, res: Response
     await field.save();
     const slot = field.slots[field.slots.length - 1];
     res.status(201).json({
-      slotId: slot._id,
+      slotId: slot._id ?? slot.start,
       start: slot.start,
       end: slot.end,
       message: 'Slot reserved. Complete payment in app.',

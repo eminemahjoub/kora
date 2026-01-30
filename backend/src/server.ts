@@ -7,6 +7,7 @@ import usersRoutes from './routes/users';
 import playersRoutes from './routes/players';
 import teamsRoutes from './routes/teams';
 import fieldsRoutes from './routes/fields';
+import scoutingRoutes from './routes/scouting';
 
 dotenv.config();
 
