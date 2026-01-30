@@ -48,7 +48,7 @@ router.get('/match/:playerId', authMiddleware, async (req: AuthRequest, res: Res
       .lean();
     const matches = matchPlayers(
       player as unknown as import('../models/Player').IPlayer,
-      teams as unknown as import('../services/scoutingService').Parameters<typeof matchPlayers>[1],
+      teams as unknown as Parameters<typeof matchPlayers>[1],
       { minRating: 7.5, maxAgeDiff: 2 }
     );
     res.json({ playerId: req.params.playerId, matches });
