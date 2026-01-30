@@ -1,0 +1,50 @@
+# Dependencies
+node_modules/
+.pub-cache/
+.pub/
+
+# Build
+dist/
+build/
+*.js.map
+*.d.ts
+!shared/**/*.d.ts
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Flutter
+frontend/.dart_tool/
+frontend/.packages
+frontend/.flutter-plugins
+frontend/.flutter-plugins-dependencies
+frontend/*.iml
+frontend/android/.gradle/
+frontend/android/app/debug/
+frontend/android/app/profile/
+frontend/android/app/release/
+frontend/ios/Flutter/Flutter.framework
+frontend/ios/Pods/
+frontend/web/.dart_tool/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Coverage / Test
+coverage/
+.coverage
+*.lcov
