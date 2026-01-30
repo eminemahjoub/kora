@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:easy_localization/easy_localization.dart';
 import '../../core/auth/auth_state.dart';
 import '../../core/theme/app_colors.dart';
-import '../profile/profile_screen.dart';
 import '../players/player_profile_screen.dart';
-import '../teams/teams_screen.dart';
-import '../booking/booking_screen.dart';
-import '../scouting/scouting_screen.dart';
+import '../shell/main_shell.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -34,9 +32,8 @@ class HomeScreen extends ConsumerWidget {
               ),
               IconButton(
                 icon: const Icon(Icons.person),
-                onPressed: () => Navigator.of(context).push(
-                  MaterialPageRoute(builder: (_) => const ProfileScreen()),
-                ),
+                tooltip: 'Account',
+                onPressed: () => ref.read(mainShellIndexProvider.notifier).state = 4,
               ),
             ],
           ),
@@ -46,12 +43,12 @@ class HomeScreen extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Hello, ${user.name}',
+                  'welcome'.tr(namedArgs: {'name': user.name}),
                   style: GoogleFonts.poppins(fontSize: 24, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Role: ${user.role}',
+                  'role'.tr(namedArgs: {'role': user.role}),
                   style: GoogleFonts.poppins(fontSize: 14, color: AppColors.primary),
                 ),
                 const SizedBox(height: 32),
@@ -59,7 +56,7 @@ class HomeScreen extends ConsumerWidget {
                   elevation: 2,
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                   child: InkWell(
-                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const TeamsScreen())),
+                    onTap: () => ref.read(mainShellIndexProvider.notifier).state = 1,
                     borderRadius: BorderRadius.circular(12),
                     child: Padding(
                       padding: const EdgeInsets.all(20),
@@ -71,8 +68,8 @@ class HomeScreen extends ConsumerWidget {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text('My Teams', style: GoogleFonts.poppins(fontWeight: FontWeight.w600, fontSize: 18)),
-                                Text('Manage teams & matches', style: GoogleFonts.poppins(fontSize: 12, color: Colors.grey)),
+                                Text('my_teams'.tr(), style: GoogleFonts.poppins(fontWeight: FontWeight.w600, fontSize: 18)),
+                                Text('my_teams_desc'.tr(), style: GoogleFonts.poppins(fontSize: 12, color: Colors.grey)),
                               ],
                             ),
                           ),
@@ -87,7 +84,7 @@ class HomeScreen extends ConsumerWidget {
                   elevation: 2,
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                   child: InkWell(
-                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const BookingScreen())),
+                    onTap: () => ref.read(mainShellIndexProvider.notifier).state = 2,
                     borderRadius: BorderRadius.circular(12),
                     child: Padding(
                       padding: const EdgeInsets.all(20),
@@ -99,8 +96,8 @@ class HomeScreen extends ConsumerWidget {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text('Field booking', style: GoogleFonts.poppins(fontWeight: FontWeight.w600, fontSize: 18)),
-                                Text('Book pitches & pay with Stripe', style: GoogleFonts.poppins(fontSize: 12, color: Colors.grey)),
+                                Text('field_booking'.tr(), style: GoogleFonts.poppins(fontWeight: FontWeight.w600, fontSize: 18)),
+                                Text('field_booking_desc'.tr(), style: GoogleFonts.poppins(fontSize: 12, color: Colors.grey)),
                               ],
                             ),
                           ),
@@ -115,7 +112,7 @@ class HomeScreen extends ConsumerWidget {
                   elevation: 2,
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                   child: InkWell(
-                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const ScoutingScreen())),
+                    onTap: () => ref.read(mainShellIndexProvider.notifier).state = 3,
                     borderRadius: BorderRadius.circular(12),
                     child: Padding(
                       padding: const EdgeInsets.all(20),
@@ -127,8 +124,8 @@ class HomeScreen extends ConsumerWidget {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text('AI Scouting', style: GoogleFonts.poppins(fontWeight: FontWeight.w600, fontSize: 18)),
-                                Text('Talent lists & stats', style: GoogleFonts.poppins(fontSize: 12, color: Colors.grey)),
+                                Text('ai_scouting'.tr(), style: GoogleFonts.poppins(fontWeight: FontWeight.w600, fontSize: 18)),
+                                Text('ai_scouting_desc'.tr(), style: GoogleFonts.poppins(fontSize: 12, color: Colors.grey)),
                               ],
                             ),
                           ),

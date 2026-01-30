@@ -8,7 +8,9 @@ Flutter frontend (mobile/PWA) + Node.js/Express backend. Professional UI/UX insp
 - **Backend**: Node.js 20+ + Express + MongoDB + TypeScript
 - **State**: Riverpod 2.5+
 - **Services**: Stripe (payments), Firebase (notifications planned)
-- **UI**: shadcn-inspired + custom football design (Poppins, Football blue #1E40AF, Gold #F59E0B)
+- **UI**: Poppins, Football blue #1E40AF, Gold #F59E0B, dark #0F172A
+- **i18n**: EN / FR / AR (easy_localization)
+- **PWA**: manifest + service worker (Flutter web build)
 
 ## Project structure
 
@@ -27,7 +29,8 @@ Flutter frontend (mobile/PWA) + Node.js/Express backend. Professional UI/UX insp
 
 ```bash
 cd backend
-cp .env.example .env   # edit with your values
+cp .env.example .env   # set MONGODB_URI, JWT_SECRET
+npm install
 npm run dev            # http://localhost:4000
 ```
 
@@ -38,6 +41,10 @@ cd frontend
 flutter pub get
 flutter run            # or: flutter run -d chrome (web)
 ```
+
+- **Bottom nav**: Home, Teams, Booking, Scouting, Profile.
+- **Language**: Profile → language icon → EN / FR / AR.
+- **Deploy**: See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) (Railway backend, Vercel/Netlify PWA).
 
 ## MVP phases (implemented)
 

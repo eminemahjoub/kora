@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -16,10 +17,15 @@ class ProfileScreen extends ConsumerWidget {
         if (user == null) return const SizedBox.shrink();
         return Scaffold(
           appBar: AppBar(
-            title: const Text('Profile'),
+            title: Text('profile'.tr()),
             backgroundColor: AppColors.primary,
             foregroundColor: AppColors.light,
             actions: [
+              IconButton(
+                icon: const Icon(Icons.language),
+                tooltip: 'language'.tr(),
+                onPressed: () => _showLanguageSheet(context),
+              ),
               IconButton(
                 icon: const Icon(Icons.logout),
                 onPressed: () async {
@@ -42,9 +48,9 @@ class ProfileScreen extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: 24),
-              _ProfileTile(label: 'Name', value: user.name),
-              _ProfileTile(label: 'Email', value: user.email),
-              _ProfileTile(label: 'Role', value: user.role),
+              _ProfileTile(label: 'name_label'.tr(), value: user.name),
+              _ProfileTile(label: 'email_label'.tr(), value: user.email),
+              _ProfileTile(label: 'role_label'.tr(), value: user.role),
             ],
           ),
         );
@@ -60,6 +66,44 @@ class ProfileScreen extends ConsumerWidget {
               FilledButton(onPressed: () => ref.refresh(authStateProvider), child: const Text('Retry')),
             ],
           ),
+        ),
+      ),
+    );
+  }
+
+  void _showLanguageSheet(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      builder: (ctx) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(title: Text('language'.tr())),
+            ListTile(
+              leading: const Text('EN'),
+              title: const Text('English'),
+              onTap: () {
+                context.setLocale(const Locale('en'));
+                Navigator.pop(ctx);
+              },
+            ),
+            ListTile(
+              leading: const Text('FR'),
+              title: const Text('Français'),
+              onTap: () {
+                context.setLocale(const Locale('fr'));
+                Navigator.pop(ctx);
+              },
+            ),
+            ListTile(
+              leading: const Text('AR'),
+              title: const Text('العربية'),
+              onTap: () {
+                context.setLocale(const Locale('ar'));
+                Navigator.pop(ctx);
+              },
+            ),
+          ],
         ),
       ),
     );

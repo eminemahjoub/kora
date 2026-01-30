@@ -61,7 +61,6 @@ class PlayerProfileScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final profileAsync = ref.watch(playerProfileProvider);
-    final authUser = ref.watch(authStateProvider).valueOrNull;
 
     return Scaffold(
       appBar: AppBar(

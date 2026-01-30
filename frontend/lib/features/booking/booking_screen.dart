@@ -17,8 +17,8 @@ final fieldSlotsProvider = FutureProvider.autoDispose.family<Map<String, dynamic
   if (parts.length != 2) return null;
   final fieldId = parts[0];
   final dateStr = parts[1];
-  final from = '$dateStrT00:00:00.000Z';
-  final to = '$dateStrT23:59:59.999Z';
+  final from = '${dateStr}T00:00:00.000Z';
+  final to = '${dateStr}T23:59:59.999Z';
   try {
     final res = await ApiClient.instance.dio.get('/fields/$fieldId', queryParameters: { 'from': from, 'to': to });
     return res.data as Map<String, dynamic>;
