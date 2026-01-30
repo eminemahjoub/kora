@@ -27,6 +27,14 @@ Flutter frontend (mobile/PWA) + Node.js/Express backend. Professional UI/UX insp
 
 ### Backend
 
+**Option A – Docker (no Node 20 needed):**
+```bash
+# From project root; uses backend/.env (MONGODB_URI, JWT_SECRET)
+docker compose up --build
+# API: http://localhost:4000
+```
+
+**Option B – Local Node 20+:**
 ```bash
 cd backend
 cp .env.example .env   # set MONGODB_URI, JWT_SECRET

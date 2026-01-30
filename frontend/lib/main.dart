@@ -6,6 +6,7 @@ import 'package:stadora_frontend/core/theme/app_theme.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  EasyLocalization.logger.enableBuildModes = []; // disable debug logs
   await EasyLocalization.ensureInitialized();
   runApp(
     EasyLocalization(

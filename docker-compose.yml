@@ -1,0 +1,11 @@
+# STADORA backend (uses MongoDB from .env MONGODB_URI, e.g. Atlas)
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "4000:4000"
+    env_file:
+      - ./backend/.env
+    restart: unless-stopped
